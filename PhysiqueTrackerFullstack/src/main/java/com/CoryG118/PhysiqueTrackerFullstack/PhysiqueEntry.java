@@ -5,13 +5,15 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.Id;
 
+import java.time.LocalDate;
+
 @Entity
 public class PhysiqueEntry {
 
     @Id
     @GeneratedValue
     private Long id;
-    private String date;
+    private LocalDate date;
     private double weight;
     private double neck;
     private double chest;
@@ -25,7 +27,7 @@ public class PhysiqueEntry {
     // Constructors
     public PhysiqueEntry(){} //Default
 
-    public PhysiqueEntry(String date, double weight, double neck, double chest, double lArm,
+    public PhysiqueEntry(LocalDate date, double weight, double neck, double chest, double lArm,
                          double rArm, double waist, double navel, double lLeg, double rLeg){
         this.date = date;
         this.weight = weight;
@@ -45,7 +47,7 @@ public class PhysiqueEntry {
         return id;
     }
 
-    public String getDate(){
+    public LocalDate getDate(){
         return date;
     }
 
@@ -78,7 +80,7 @@ public class PhysiqueEntry {
         return rLeg;
     }
 
-    public void setDate(String date){
+    public void setDate(LocalDate date){
         this.date = date;
     }
     public void setWeight(double weight){

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="UTF-8">
+    <title>Physique Tracker</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <h1>Physique Tracker</h1>
+
+    <h2>Add Entry</h2>
+    <form action="/add" method="post">
+        Date: <input type="date" name="date" required>
+        Weight: <input type="number" step="0.1" name="weight" required>
+        Neck: <input type="number" step="0.1" name="neck">
+        Chest: <input type="number" step="0.1" name="chest">
+        L Arm: <input type="number" step="0.1" name="lArm">
+        R Arm: <input type="number" step="0.1" name="rArm">
+        Waist: <input type="number" step="0.1" name="waist">
+        Navel: <input type="number" step="0.1" name="navel">
+        L Leg: <input type="number" step="0.1" name="lLeg">
+        R Leg: <input type="number" step="0.1" name="rLeg">
+        <button type="submit">Add</button>
+    </form>
+
+    <h2>Metrics</h2>
+    <canvas id="weightChart" width="400" height="200"></canvas>
+    <canvas id="measurementsChart" width="400" height="200"></canvas>
+
+    <script th:inline="javascript">
+        //data output directly to JS arrays
+       let dates   = [[${dates}]];
+        let weights = [[${weights}]];
+        let chest   = [[${chest}]];
+        let waist   = [[${waist}]];
+        let arms    = [[${arms}]];
+        let legs    = [[${legs}]];
+
+        //Weigh Chart
+        new Chart(document.getElementById("weightChart"), {
+            type: "line",
+            data: {
+                labels: dates,
+                datasets: [{
+                    label: "Body Weight (lbs)",
+                    data: weights,
+                    borderColor: "blue",
+                    fill: false
+                }]
+            }
+        });
+
+        //Measurement Chart
+        new Chart(document.getElementById("measurementsChart"), {
+            type: "line",
+            data:{
+                labels: dates,
+                datasets: [
+                    {
+                        label: "Chest",
+                        data: chest,
+                        borderColor: "red",
+                        fill: false
+                    },
+                    {
+                        label: "Waist",
+                        data: waist,
+                        borderColor: "green",
+                        fill: false
+                    },
+                    {
+                        label: "Average Arms",
+                        data: arms,
+                        borderColor: "purple",
+                        fill: false
+                    },
+                    {
+                        label: "Average Legs",
+                        data: legs,
+                        borderColor: "orange",
+                        fill: false
+                    }
+                ]
+            }
+        });
+
+
+
+    </script>
+</body>
+</html>
