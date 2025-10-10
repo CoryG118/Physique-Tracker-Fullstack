@@ -80,6 +80,10 @@ public class PhysiqueEntry {
         return rLeg;
     }
 
+    public void setId(Long id){
+        this.id = id;
+    }
+
     public void setDate(LocalDate date){
         this.date = date;
     }
