@@ -13,16 +13,6 @@
         <div class ="container">
             <h1>Body Measurements</h1>
 
-            <style>
-                table, th, td {
-                    border: 1px solid black;
-                    border-collapse: collapse; /* Makes border appear as solid line*/
-                }
-                th, td{
-                    padding: 10px /* Adds space around inside of cells */
-                    text-align: center;
-                }
-            </style>
                 <table>
                     <thead>
                         <tr>
@@ -55,7 +45,7 @@
                             <td>
                                 <!-- delete button -->
                                 <form th:action="@{/delete/{id}(id=${entry.id})}" method ="post" style="display.inline">
-                                    <button type="submit">Delete</button>
+                                    <button type="submit" class="delete-button">Delete</button>
                                 </form>
                             </td>
                         </tr>
