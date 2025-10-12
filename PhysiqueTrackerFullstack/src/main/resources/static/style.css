@@ -1,0 +1,94 @@
+/* == Page Layout == */
+
+body{
+    margin: 0;
+    padding: 0;
+    font-family: 'Poppins', sans-serif;
+    background-image: url('/images/leafs.jpg');
+    background-color: #009933;
+    background-size: cover;
+    background-attachment: fixed;
+    background-position: center;
+    /*display: flex;*/
+    /*justify-content: center;
+    align-items: flex-start;*/
+    min-height: 100vh;*/
+}
+
+/* Foreground container */
+.container{
+    background: rgba(255,255,255,1);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3); /* shadow for floating effect */
+    border-radius: 16px;
+    background-color: #00e64d;
+    padding: 2rem;
+    width: 80%;
+    max-width: 1200px;
+    margin-top: 4rem auto;
+    background-position: center;
+    margin: 3rem auto;
+}
+
+.form-grid{
+    display: grid,
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px 25px;
+    background: #009933;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+}
+
+.form-grid label{
+    display: block;
+    front-weight: 600;
+    color: #000;
+    margin-bottom: 6px;
+}
+
+.form-grid input{
+    width: 100%;
+    padding: 8px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    transition: border-color 0.3s ease;
+}
+
+.form-grid input:focus{
+    border-color: #5a67d8;
+    outline: none;
+}
+
+
+.metrics {
+    background-color: #009933;
+    text-color: black;
+    padding: 25px;
+    border-radius: 15px;
+    margin-top: 2rem;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+}
+
+/* === Optional table styling === */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color:#009933;
+    padding: 25px;
+    border-radius; 15px;
+}
+
+th, td {
+    padding: 0.75rem;
+    border-bottom: 1px solid rgba(0,0,0,0.1);
+    text-align: center;
+}
+
+th {
+    background: rgba(255, 255, 255, 0.5);
+    font-weight: bold;
+}
+
+tr:hover {
+    background-color: rgba(0, 0, 0, 0.05);
+}

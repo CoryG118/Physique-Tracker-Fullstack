@@ -1,4 +1,6 @@
 <!DOCTYPE html>
+
+<link rel="stylesheet" th:href="@{/style.css}" xmlns:th="http://www.w3.org/1999/xhtml">
 <html lang="en" xmlns:th="http://www.w3.org/1999/xhtml">
 <head>
     <meta charset="UTF-8">
@@ -6,86 +8,219 @@
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
 <body>
-    <h1>Physique Tracker</h1>
+    <div class="container">
+        <h1>Physique Tracker</h1>
 
-    <h2>Add Entry</h2>
-    <form action="/add" method="post">
-        Date: <input type="date" name="date" required>
-        Weight: <input type="number" step="0.1" name="weight" required>
-        Neck: <input type="number" step="0.1" name="neck">
-        Chest: <input type="number" step="0.1" name="chest">
-        L Arm: <input type="number" step="0.1" name="lArm">
-        R Arm: <input type="number" step="0.1" name="rArm">
-        Waist: <input type="number" step="0.1" name="waist">
-        Navel: <input type="number" step="0.1" name="navel">
-        L Leg: <input type="number" step="0.1" name="lLeg">
-        R Leg: <input type="number" step="0.1" name="rLeg">
-        <button type="submit">Add</button>
-    </form>
+        <h2>Add Entry</h2>
+        <form action="/add" method="post" class="form-grid">
+            <div>
+                <label> Date: </label>
+                <input type="date" step="0.1" name="date" required>
+            </div>
 
-    <h2>Metrics</h2>
-    <canvas id="weightChart" width="400" height="200"></canvas>
-    <canvas id="measurementsChart" width="400" height="200"></canvas>
+            <div>
+                <label> Weight: </label>
+                <input type="number" step="0.1" name="weight" required>
+            </div>
 
-    <script th:inline="javascript">
-        //data output directly to JS arrays
-       let dates   = [[${dates}]];
-        let weights = [[${weights}]];
-        let chest   = [[${chest}]];
-        let waist   = [[${waist}]];
-        let arms    = [[${arms}]];
-        let legs    = [[${legs}]];
+            <div>
+                <label>Neck: </label>
+                <input type="number" step="0.1" name="neck">
+            </div>
 
-        //Weigh Chart
-        new Chart(document.getElementById("weightChart"), {
-            type: "line",
-            data: {
-                labels: dates,
-                datasets: [{
-                    label: "Body Weight (lbs)",
-                    data: weights,
-                    borderColor: "blue",
-                    fill: false
-                }]
-            }
-        });
+            <div>
+                <label>Chest: </label>
+                <input type="number" step="0.1" name="chest">
+            </div>
 
-        //Measurement Chart
-        new Chart(document.getElementById("measurementsChart"), {
-            type: "line",
-            data:{
-                labels: dates,
-                datasets: [
-                    {
-                        label: "Chest",
-                        data: chest,
-                        borderColor: "red",
-                        fill: false
+            <div>
+                <label>L Arm: </label>
+                <input type="number" step="0.1" name="lArm">
+            </div>
+
+            <div>
+                <label>R Arm: </label>
+                <input type="number" step="0.1" name="rArm">
+            </div>
+
+            <div>
+                <label> Waist: </label>
+                <input type="number" step="0.1" name="waist">
+            </div>
+
+            <div>
+                <label>Navel: </label>
+                <input type="number" step="0.1" name="navel">
+            </div>
+
+            <div>
+                <label>L Leg: </label>
+                <input type="number" step="0.1" name="lLeg">
+            </div>
+
+            <div>
+                <label>R Leg: </label>
+                <input type="number" step="0.1" name="rLeg">
+            </div>
+
+            <button type="submit">Add</button>
+        </form>
+
+        <h2>Metrics</h2>
+            <div class="metrics">
+                <canvas id="weightChart" width="400" height="200"></canvas>
+                <canvas id="measurementsChart" width="400" height="200"></canvas>
+            </div>
+
+            <script th:inline="javascript">
+                //data output directly to JS arrays
+               let dates   = [[${dates}]];
+                let weights = [[${weights}]];
+                let chest   = [[${chests}]];
+                let waist   = [[${waists}]];
+                let arms    = [[${arms}]];
+                let legs    = [[${legs}]];
+
+                //Weigh Chart
+                new Chart(document.getElementById("weightChart"), {
+                    type: "line",
+                    data: {
+                        labels: dates,
+                        datasets: [{
+                            label: "Body Weight (lbs)",
+                            data: weights,
+                            borderColor: "blue",
+                            fill: false
+                        }]
                     },
-                    {
-                        label: "Waist",
-                        data: waist,
-                        borderColor: "green",
-                        fill: false
+
+                    options: {
+                        plugins: {
+                            legend: {
+                                labels: {
+                                    color: 'white',
+                                    weight: 'bold'
+                                }
+                            }
+                        },
+
+                        scales: {
+                            x: {
+                                grid: { color: '#4444', lineWidth: 2 }, // dark thick grid lines
+                                ticks: { color: 'white', font: { size: 14, weight: 'bold'}} // thick text
+                            },
+                            y: {
+                                grid: { color: '#4444', lineWidth: 2},
+                                ticks: { color: 'white', font: { size: 14, weight: 'bold'}}
+                            }
+                        }
                     },
-                    {
-                        label: "Average Arms",
-                        data: arms,
-                        borderColor: "purple",
-                        fill: false
+
+                });
+
+                //Measurement Chart
+                new Chart(document.getElementById("measurementsChart"), {
+                    type: "line",
+                    data:{
+                        labels: dates,
+                        datasets: [
+                            {
+                                label: "Chest",
+                                data: chest,
+                                borderColor: "red",
+                                fill: false
+                            },
+                            {
+                                label: "Waist",
+                                data: waist,
+                                borderColor: "green",
+                                fill: false
+                            },
+                            {
+                                label: "Average Arms",
+                                data: arms,
+                                borderColor: "purple",
+                                fill: false
+                            },
+                            {
+                                label: "Average Legs",
+                                data: legs,
+                                borderColor: "orange",
+                                fill: false
+                            }
+                        ]
                     },
-                    {
-                        label: "Average Legs",
-                        data: legs,
-                        borderColor: "orange",
-                        fill: false
-                    }
-                ]
-            }
-        });
+
+                    options: {
+                        plugins: {
+                            legend: {
+                                labels: {
+                                    color: 'white',
+                                    weight: 'bold'
+                                }
+                            }
+                        },
+
+                        scales: {
+                            x: {
+                                grid: { color: '#4444', lineWidth: 2 }, // dark thick grid lines
+                                ticks: { color: 'white', font: { size: 14, weight: 'bold'}} // thick text
+                            },
+                            y: {
+                                grid: { color: '#4444', lineWidth: 2},
+                                ticks: { color: 'white', font: { size: 14, weight: 'bold'}}
+                            }
+                        }
+                    },
+                });
+            </script>
 
 
+        <h2>Table</h2>
 
-    </script>
+        <style>
+        table, th, td {
+            border: 1px solid black;
+            border-collapse: collapse; /* Makes border appear as solid line*/
+        }
+        th, td{
+            padding: 8px /* Adds space around inside of cells */
+            text-align: center;
+        }
+        </style>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Date</th>
+                    <th>Weight</th>
+                    <th>Neck</th>
+                    <th>Chest</th>
+                    <th>Left Arm</th>
+                    <th>Right Arm</th>
+                    <th>Waist</th>
+                    <th>Navel</th>
+                    <th>Left Leg</th>
+                    <th>Right Leg</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <tr th:each ="entry : ${recent}">
+                    <td th:text="${entry.date}"></td>
+                    <td th:text="${entry.weight}"></td>
+                    <td th:text="${entry.neck}"></td>
+                    <td th:text="${entry.chest}"></td>
+                    <td th:text="${entry.lArm}"></td>
+                    <td th:text="${entry.rArm}"></td>
+                    <td th:text="${entry.waist}"></td>
+                    <td th:text="${entry.navel}"></td>
+                    <td th:text="${entry.lLeg}"></td>
+                    <td th:text="${entry.rLeg}"></td>
+                </tr>
+            </tbody>
+        </table>
+        <a th:href="@{entries}">more...</a>
+    </div>
 </body>
 </html>
