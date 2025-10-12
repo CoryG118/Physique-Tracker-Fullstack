@@ -3,7 +3,7 @@
 body{
     margin: 0;
     padding: 0;
-    font-family: 'Poppins', sans-serif;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     background-image: url('/images/leafs.jpg');
     background-color: #009933;
     background-size: cover;
@@ -14,6 +14,18 @@ body{
     align-items: flex-start;*/
     min-height: 100vh;*/
 }
+
+h1{
+    background: #009933;
+    color: white;
+    text-align: center;
+    border-radius: 15px;
+    width: 33%;
+    margin: 1rem auto;
+    font-weight: 800;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+}
+
 
 /* Foreground container */
 .container{
@@ -28,15 +40,40 @@ body{
     background-position: center;
     margin: 3rem auto;
 }
-
+ /*=== Entry table ===*/
 .form-grid{
-    display: grid,
+    display: grid;
     grid-template-columns: repeat(2, 1fr);
     gap: 15px 25px;
     background: #009933;
     padding: 25px;
     border-radius: 15px;
     box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+}
+
+/*== button ===*/
+.premium-button{
+    background: linear-gradient(100deg, #00e64d, #009933);
+    color: white;
+    font-weight: 700;
+    padding: 5px 28px;
+    border: none;
+    border-radius: 15px;
+    cursor: pointer;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.2);
+    transition: transform 0.18s ease, box-shadow 0,18 ease;
+    width: 25%;
+}
+
+.premium-button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 24px rgba(0,0,0,0.28);
+}
+
+/* small screens: slightly tighter */
+@media (max-width: 480px) {
+  .form-grid { gap: 10px; padding: 14px; }
+  .premium-btn { width: 100%; }
 }
 
 .form-grid label{
@@ -69,13 +106,15 @@ body{
     box-shadow: 0 8px 20px rgba(0,0,0,0.2);
 }
 
-/* === Optional table styling === */
+/* === table styling === */
 table {
     width: 100%;
-    border-collapse: collapse;
+    border-radius: 15px;
+    border-collapse: separate;
     background-color:#009933;
     padding: 25px;
-    border-radius; 15px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+
 }
 
 th, td {
@@ -91,4 +130,21 @@ th {
 
 tr:hover {
     background-color: rgba(0, 0, 0, 0.05);
+}
+
+.delete-button{
+    background: linear-gradient(200deg, #e64d00, #993300);
+    color: white;
+    font-weight: 700;
+    padding: 5px 28px;
+    border: none;
+    border-radius: 15px;
+    cursor: pointer;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.2);
+    transition: transform 0.18s ease, box-shadow 0,18 ease;
+}
+
+.delete-button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 24px rgba(0,0,0,0.28);
 }
